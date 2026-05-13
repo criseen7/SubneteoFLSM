@@ -14,6 +14,11 @@ def calcular_flsm():
         prefijo = 32 - n
         tamano_subred = 2**n
         
+        print(f"\n[INFO] Usando máscara / {prefijo} (Salto de red: {tamano_subred})")
+        print("-" * 75)
+        
+        ip_actual = int(ipaddress.IPv4Address(ip_red_str))
+        
         
 
     except Exception as e:
