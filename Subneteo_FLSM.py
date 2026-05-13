@@ -19,7 +19,19 @@ def calcular_flsm():
         
         ip_actual = int(ipaddress.IPv4Address(ip_red_str))
         
-        
+        # Generar las primeras 4 subredes
+        for i in range(1, 5):
+            subred_addr = ipaddress.IPv4Address(ip_actual)
+            
+            print(f"\nLAN {i} | Rango: {subred_addr} hasta {subred_addr + tamano_subred - 1}")
+            print(f"{'Dispositivo':<12} {'Interfaz':<10} {'Dirección IP':<15} {'Mask':<5} {'Gateway':<12}")
+            print("-" * 75)
+            print(f"{'R1':<12} {'fa0/' + str(i-1):<10} {str(subred_addr + 1):<15} {prefijo:<5} {'N/A':<12}")
+            print(f"{'SW' + str(i):<12} {'VLAN 1':<10} {str(subred_addr + 2):<15} {prefijo:<5} {str(subred_addr + 1):<12}")
+            print(f"{'PC' + str(2*i-1):<12} {'NIC':<10} {str(subred_addr + 3):<15} {prefijo:<5} {str(subred_addr + 1):<12}")
+            print(f"{'PC' + str(2*i):<12} {'NIC':<10} {str(subred_addr + 4):<15} {prefijo:<5} {str(subred_addr + 1):<12}")
+            
+            
 
     except Exception as e:
         print(f"Error: {e}")
