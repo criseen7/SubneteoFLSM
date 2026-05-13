@@ -9,6 +9,11 @@ def calcular_flsm():
         ip_red_str = input("Ingresa la dirección IP de red (ej. 192.168.1.0): ")
         hosts_requeridos = int(input("Ingresa el número de hosts por LAN: "))
         
+        # 1. Calcular bits de host (n) -> 2^n - 2 >= hosts
+        n = math.ceil(math.log2(hosts_requeridos + 2))
+        prefijo = 32 - n
+        tamano_subred = 2**n
+        
         
 
     except Exception as e:
